@@ -17,7 +17,12 @@ return new class extends Migration
          * id, title, director, year, timestamps
          */
         Schema::create('vhss', function (Blueprint $table) {
-
+            $table->id();
+            $table->timestamps();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->integer('quantity')->default(0);
+            
         });
     }
 

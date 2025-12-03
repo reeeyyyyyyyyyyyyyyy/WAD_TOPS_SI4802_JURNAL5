@@ -9,15 +9,18 @@ use Illuminate\Support\Facades\Validator;
 
 class VhsController extends Controller
 {
+    use Illuminate\Http\Request;
+    use App\models\vhs;
+    use App\Http\Resources\vhsResource;
+    use Illuminate\Support\Facades\Validator;
     /**
      * ===========1================
      * Buat fungsi index yang mengembalikan semua data vhs
      */
     public function index()
     {
-        // ambil semua data vhs
-        // $vhss = ....
-
+        $items = item::all();
+        return VhsResources::collection($items);
         // return koleksi vhs
         // return ....
     }
@@ -30,13 +33,16 @@ class VhsController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
+            'name' => 'required/string/max:255',
+            'description' => 'nullable/string',
+            'quantity' => 'required/integer/min:0',
             
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                'massage' => 'please check your request',
+                'errors' => $validator->errors()
             ], 422);
         }
 
@@ -54,6 +60,9 @@ class VhsController extends Controller
      */
     public function show(string $id)
     {
+        $item = item::find($id);
+        return response()->json(['message' => 'item not found'], 404);
+    
         // Cari data vhs berdasarkan ID
         // $vhs = ....
 
@@ -64,8 +73,7 @@ class VhsController extends Controller
             ], 404);
         }
 
-        // return vhs sebagai resource
-        // return ....
+        return new VhsResource($vhs);
     }
 
     /**
@@ -76,24 +84,25 @@ class VhsController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
+            'name' => 'sometimes|required|string|max:255'
+            'description' => 'sometimes|nullable|string',
+            'quantity' => 'sometimes|required|integer|min:0',
             
         ]);
 
-        // Cari data vhs berdasarkan ID
-        // $vhs = ....
-
+        $vhs = Vhs::find($id);
         if (!$vhs) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+                'message' => 'please check your request',
+                'errors' => '$Vhs->errors'()
+                
             ], 404);
         }
 
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                
             ], 422);
         }
 

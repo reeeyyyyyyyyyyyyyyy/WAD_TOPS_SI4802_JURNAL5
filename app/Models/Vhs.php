@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Vhs extends Model
+class Vhs extends authenticatable
 {
     use HasFactory;
     /**
@@ -15,6 +15,9 @@ class Vhs extends Model
      */
     protected $table = 'vhss';
     protected $fillable = [
+        'name',
+        'description',
+        'quantity',
 
     ];
 
