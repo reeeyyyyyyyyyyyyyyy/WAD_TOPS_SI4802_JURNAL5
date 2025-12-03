@@ -1,0 +1,67 @@
+{
+	"info": {
+		"_postman_id": "743a30de-f571-4583-8058-7da9917431dd",
+		"name": "JURNAL 5",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49009379",
+		"_collection_link": "https://alirahmanbayanaka76-7852754.postman.co/workspace/Ali-Rahman-Bayanaka's-Workspace~75d9bdd7-d539-493e-8ecf-ceed0709275f/collection/49009379-743a30de-f571-4583-8058-7da9917431dd?action=share&source=collection_link&creator=49009379"
+	},
+	"item": [
+		{
+			"name": "kaset",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"ajay\",\r\n    \"artist\": \"mylord\",\r\n    \"year\": 2025\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/cassette",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"cassette"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/cassette/2",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"cassette",
+						"2"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
