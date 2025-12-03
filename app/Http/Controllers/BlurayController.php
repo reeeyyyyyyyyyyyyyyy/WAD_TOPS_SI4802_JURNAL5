@@ -15,6 +15,8 @@ class BlurayController extends Controller
      */
     public function index()
     {
+        $blurays = Bluray::all();
+        return BlurayResource::collection($blurays);
         // ambil semua data bluray
         // $blurays = ....
 
@@ -30,11 +32,16 @@ class BlurayController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
-            
+                'title' =>'required|string|max:255',
+                'artist' =>'required|string|max:255',
+                'year' =>'required',
+
         ]);
 
         if ($validator->fails()) {
             return response()->json([
+                'success' => false,
+                'errors' => $validator->errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
@@ -42,9 +49,14 @@ class BlurayController extends Controller
 
         // Buat data bluray
         // $bluray = ....
+        $bluray = Bluray::create($validator->validated());
 
         // return bluray yang dibuat sebagai resource
         // return ....
+        return (new BlurayResource($bluray))
+                    ->additional(['message' => 'Bluray created successfully'])
+                    ->response()
+                    ->setStatusCode(201);
 
     }
 
@@ -54,15 +66,19 @@ class BlurayController extends Controller
      */
     public function show(string $id)
     {
+        $bluray = Bluray::find($id);
         // Cari data bluray berdasarkan ID
         // $bluray = ....
 
         if (!$bluray) {
             return response()->json([
+                'success' => false,
+                'message' => 'Bluray not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
         }
+        return new BlurayResource($bluray);
 
         // return bluray sebagai resource
         // return ....
@@ -76,14 +92,19 @@ class BlurayController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
+            'title' => 'sometimes|required|string|max:255',
+            'artist' => 'sometimes|required|string|max:255',
+            'year' => 'required',
             
         ]);
-
+        $bluray = Bluray::find($id);
         // Cari data bluray berdasarkan ID
         // $bluray = ....
 
         if (!$bluray) {
             return response()->json([
+                'success' => false,
+                'message' => 'Bluray not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -92,13 +113,20 @@ class BlurayController extends Controller
 
         if ($validator->fails()) {
             return response()->json([
+                'success' => false,
+                'errors' => $validator->errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
         }
 
+        $bluray->update($validator->validated());
         // Update data bluray
         // $bluray->....
+        return (new BlurayResource($bluray))
+                    ->additional(['message' => 'Bluray updated successfully'])
+                    ->response()
+                    ->setStatusCode(200);
 
         // return bluray yang diupdate sebagai resource
         // return ....
@@ -112,17 +140,20 @@ class BlurayController extends Controller
     {
         // Cari data bluray berdasarkan ID
         // $bluray = ....
-
+        $bluray = Bluray::find($id);
         if (!$bluray) {
             return response()->json([
+                'success' => false,
+                'message' => 'Bluray not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
         }
 
+        $bluray->delete();
         // Hapus data bluray
         // $bluray->....
-
+        return response()->json(['message' => 'Bluray deleted successfully'],200);
         // return message sukses
         // return ....
     }
